@@ -1,21 +1,26 @@
-namespace BiletSatis.UI
+using BiletSatis.Business;
+
+namespace BiletSatis.UI;
+
+internal static class Program
 {
-    internal static class Program
+    [STAThread]
+    static void Main()
     {
-        /// <summary>
-        ///  The main entry point for the application.
-        /// </summary>
-        [STAThread]
-        static void Main()
+        ApplicationConfiguration.Initialize();
+        BaslangicVerisi.Yukle();
+
+        while (true)
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
-            ApplicationConfiguration.Initialize();
-            using (var db = new BiletSatis.Data.BiletSatisContext())
-            {
-                db.Database.EnsureCreated();   // veritabanı yoksa oluşturur
-            }
-            Application.Run(new Form1());
+            using var giris = new GirisForm();
+            if (giris.ShowDialog() != DialogResult.OK)
+                break; // giriş penceresi kapatıldı, uygulamadan çık
+
+            using var ana = new AnaForm(giris.GirisYapan!);
+            Application.Run(ana);
+
+            if (!ana.OturumKapatildi)
+                break; // sağ üstteki X ile kapatıldı, uygulamadan çık
         }
     }
 }

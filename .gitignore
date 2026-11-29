@@ -361,3 +361,14 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Veritabanı dosyaları (SQLite)
+*.db
+*.db-shm
+*.db-wal
+
+# Gizli bilgiler (API anahtarı, bağlantı dizesi)
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+.env

@@ -18,10 +18,12 @@ public class BiletSatisContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder mb)
     {
-        // Aynı seferde aynı koltuk iki kez satılamasın
+        mb.Entity<StandartOtobus>();
+        mb.Entity<VipOtobus>();
         mb.Entity<Bilet>()
-          .HasIndex(b => new { b.SeferId, b.KoltukNo })
-          .IsUnique();
+        .HasIndex(b => new { b.SeferId, b.KoltukNo })
+        .IsUnique()
+        .HasFilter("\"Durum\" = 0");   // sadece satılmış (aktif) biletler için benzersiz
 
         // Sefer -> Sehir iki ilişki var, silme zinciri oluşmasın
         mb.Entity<Sefer>().HasOne(s => s.KalkisSehir).WithMany()

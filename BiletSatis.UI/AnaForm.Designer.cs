@@ -1,6 +1,6 @@
 ﻿namespace BiletSatis.UI
 {
-    partial class Form1
+    partial class AnaForm
     {
         /// <summary>
         ///  Required designer variable.

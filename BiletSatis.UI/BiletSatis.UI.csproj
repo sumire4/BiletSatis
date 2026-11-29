@@ -9,6 +9,8 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="DevExpress.Win" Version="26.1.6" />
+    <PackageReference Include="DevExpress.Xpo" Version="26.1.6" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.34" />
   </ItemGroup>
 

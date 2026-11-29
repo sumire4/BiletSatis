@@ -7,6 +7,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="DevExpress.Xpo" Version="26.1.6" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\BiletSatis.Data\BiletSatis.Data.csproj" />
   </ItemGroup>
 
