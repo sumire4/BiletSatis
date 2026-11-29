@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="BiletSatis.Business/BiletSatis.Business.csproj" />
+  <Project Path="BiletSatis.Data/BiletSatis.Data.csproj" />
+  <Project Path="BiletSatis.UI/BiletSatis.UI.csproj" />
+</Solution>
