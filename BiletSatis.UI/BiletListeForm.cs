@@ -1,55 +1,44 @@
 ﻿using BiletSatis.Business;
 using BiletSatis.Data.Entities;
 using DevExpress.XtraEditors;
-using DevExpress.XtraGrid;
-using DevExpress.XtraGrid.Views.Grid;
 
 namespace BiletSatis.UI;
 
 public record BiletOzet(int Id, string Yolcu, string Guzergah, DateTime Kalkis,
                         int Koltuk, decimal Ucret, string Durum, string Personel);
 
-public class BiletListeForm : XtraForm
+public partial class BiletListeForm : XtraForm
 {
     private readonly BiletServisi _biletServisi = new();
     private readonly SeferServisi _seferServisi = new();
-    private readonly GridControl _grid = new();
-    private readonly GridView _view;
 
     public BiletListeForm()
     {
-        Text = "Satılan Biletler";
-        ClientSize = new Size(900, 500);
-        StartPosition = FormStartPosition.CenterParent;
+        InitializeComponent();
+        GridKur();
+        Listele();
+    }
 
-        _view = new GridView(_grid);
-        _grid.MainView = _view;
-        _grid.ViewCollection.Add(_view);
-        _grid.Dock = DockStyle.Fill;
-        _view.OptionsBehavior.Editable = false;
-        _view.OptionsView.ShowGroupPanel = false;
+    private void GridKur()
+    {
+        gridView1.OptionsBehavior.Editable = false;
+        gridView1.OptionsView.ShowGroupPanel = false;
 
-        _view.Columns.AddVisible(nameof(BiletOzet.Yolcu), "Yolcu");
-        _view.Columns.AddVisible(nameof(BiletOzet.Guzergah), "Güzergah");
-        var kalkis = _view.Columns.AddVisible(nameof(BiletOzet.Kalkis), "Kalkış zamanı");
+        gridView1.Columns.AddVisible(nameof(BiletOzet.Yolcu), "Yolcu");
+        gridView1.Columns.AddVisible(nameof(BiletOzet.Guzergah), "Güzergah");
+
+        var kalkis = gridView1.Columns.AddVisible(nameof(BiletOzet.Kalkis), "Kalkış zamanı");
         kalkis.DisplayFormat.FormatType = DevExpress.Utils.FormatType.DateTime;
         kalkis.DisplayFormat.FormatString = "dd.MM.yyyy HH:mm";
-        _view.Columns.AddVisible(nameof(BiletOzet.Koltuk), "Koltuk");
-        var ucret = _view.Columns.AddVisible(nameof(BiletOzet.Ucret), "Ücret (₺)");
+
+        gridView1.Columns.AddVisible(nameof(BiletOzet.Koltuk), "Koltuk");
+
+        var ucret = gridView1.Columns.AddVisible(nameof(BiletOzet.Ucret), "Ücret (₺)");
         ucret.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
         ucret.DisplayFormat.FormatString = "n2";
-        _view.Columns.AddVisible(nameof(BiletOzet.Durum), "Durum");
-        _view.Columns.AddVisible(nameof(BiletOzet.Personel), "Satan personel");
 
-        var alt = new PanelControl { Dock = DockStyle.Bottom, Height = 55 };
-        var btnIptal = new SimpleButton { Text = "Seçili Bileti İptal Et", Location = new Point(15, 13), Size = new Size(180, 30) };
-        btnIptal.Click += (s, e) => Iptal();
-        var btnYenile = new SimpleButton { Text = "Yenile", Location = new Point(210, 13), Size = new Size(100, 30) };
-        btnYenile.Click += (s, e) => Listele();
-        alt.Controls.AddRange(new Control[] { btnIptal, btnYenile });
-
-        Controls.AddRange(new Control[] { _grid, alt });
-        Listele();
+        gridView1.Columns.AddVisible(nameof(BiletOzet.Durum), "Durum");
+        gridView1.Columns.AddVisible(nameof(BiletOzet.Personel), "Satan personel");
     }
 
     private void Listele()
@@ -57,7 +46,7 @@ public class BiletListeForm : XtraForm
         try
         {
             var sehirAd = _seferServisi.Sehirler().ToDictionary(s => s.Id, s => s.Ad);
-            _grid.DataSource = _biletServisi.Listele().Select(b => new BiletOzet(
+            gridControl1.DataSource = _biletServisi.Listele().Select(b => new BiletOzet(
                 b.Id,
                 b.Yolcu?.AdSoyad ?? "-",
                 $"{sehirAd.GetValueOrDefault(b.Sefer!.KalkisSehirId)} → {sehirAd.GetValueOrDefault(b.Sefer.VarisSehirId)}",
@@ -74,9 +63,11 @@ public class BiletListeForm : XtraForm
         }
     }
 
-    private void Iptal()
+    private void btnYenile_Click(object? sender, EventArgs e) => Listele();
+
+    private void btnIptal_Click(object? sender, EventArgs e)
     {
-        if (_view.GetFocusedRow() is not BiletOzet secili)
+        if (gridView1.GetFocusedRow() is not BiletOzet secili)
         {
             XtraMessageBox.Show("Önce listeden bir bilet seçin.", "Bilet seçilmedi",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -106,7 +97,7 @@ public class BiletListeForm : XtraForm
         }
         catch (Exception ex)
         {
-            XtraMessageBox.Show("İptal sırasında hata oluştu: " + ex.Message, "Hata",
+            XtraMessageBox.Show("İptal sırasında bir hata oluştu: " + ex.Message, "Hata",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }

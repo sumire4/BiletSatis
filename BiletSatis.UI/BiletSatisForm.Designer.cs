@@ -1,235 +1,119 @@
-﻿namespace BiletSatis.UI
+﻿using DevExpress.XtraEditors;
+
+namespace BiletSatis.UI;
+
+partial class BiletSatisForm
 {
-    partial class BiletSatisForm
+    private System.ComponentModel.IContainer components = null;
+    private LabelControl lblBilgi;
+    private PanelControl pnlKoltuklar;
+    private LabelControl lblUcret;
+    private TextEdit txtAd;
+    private TextEdit txtSoyad;
+    private TextEdit txtTc;
+    private TextEdit txtTelefon;
+    private ComboBoxEdit cmbCinsiyet;
+    private LookUpEdit cmbIndirim;
+    private SimpleButton btnSat;
+
+    protected override void Dispose(bool disposing)
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
+        if (disposing && (components != null)) components.Dispose();
+        base.Dispose(disposing);
+    }
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-        protected override void Dispose(bool disposing)
+    private void InitializeComponent()
+    {
+        this.lblBilgi = new LabelControl();
+        this.pnlKoltuklar = new PanelControl();
+        this.lblUcret = new LabelControl();
+        this.txtAd = new TextEdit();
+        this.txtSoyad = new TextEdit();
+        this.txtTc = new TextEdit();
+        this.txtTelefon = new TextEdit();
+        this.cmbCinsiyet = new ComboBoxEdit();
+        this.cmbIndirim = new LookUpEdit();
+        this.btnSat = new SimpleButton();
+
+        var root = new TableLayoutPanel
         {
-            if (disposing && (components != null))
+            Dock = DockStyle.Fill,
+            ColumnCount = 2,
+            RowCount = 2,
+            Padding = new Padding(12)
+        };
+        root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 55F)); // Koltuk krokisi
+        root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 45F)); // Form alanları
+        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));     // Üst bilgi
+        root.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));     // İçerik
+
+        lblBilgi.Dock = DockStyle.Fill;
+        lblBilgi.Appearance.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+        lblBilgi.Appearance.Options.UseFont = true;
+        root.SetColumnSpan(lblBilgi, 2);
+        root.Controls.Add(lblBilgi, 0, 0);
+
+        pnlKoltuklar.Dock = DockStyle.Fill;
+        pnlKoltuklar.AutoScroll = true;
+        pnlKoltuklar.Margin = new Padding(0, 8, 12, 0);
+        root.Controls.Add(pnlKoltuklar, 0, 1);
+
+        var formGrid = new TableLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            ColumnCount = 2,
+            RowCount = 8,
+            Padding = new Padding(6)
+        };
+        formGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 115F));
+        formGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+
+        for (int i = 0; i < 6; i++)
+            formGrid.RowStyles.Add(new RowStyle(SizeType.Absolute, 42F));
+        formGrid.RowStyles.Add(new RowStyle(SizeType.Absolute, 46F)); // Ücret
+        formGrid.RowStyles.Add(new RowStyle(SizeType.Absolute, 48F)); // Buton
+
+        void SatirEkle(int row, string etiket, Control editor)
+        {
+            var lbl = new LabelControl
             {
-                components.Dispose();
-            }
-            base.Dispose(disposing);
+                Text = etiket,
+                Anchor = AnchorStyles.Left,
+                AutoSizeMode = LabelAutoSizeMode.None,
+                Size = new Size(110, 24)
+            };
+            editor.Dock = DockStyle.Fill;
+            editor.Margin = new Padding(0, 6, 0, 6);
+            formGrid.Controls.Add(lbl, 0, row);
+            formGrid.Controls.Add(editor, 1, row);
         }
 
-        #region Windows Form Designer generated code
+        SatirEkle(0, "Ad", txtAd);
+        SatirEkle(1, "Soyad", txtSoyad);
+        SatirEkle(2, "TC Kimlik No", txtTc);
+        SatirEkle(3, "Telefon", txtTelefon);
+        SatirEkle(4, "Cinsiyet", cmbCinsiyet);
+        SatirEkle(5, "Bilet türü", cmbIndirim);
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
-        private void InitializeComponent()
-        {
-            pnlKoltuklar = new DevExpress.XtraEditors.XtraScrollableControl();
-            lblBilgi = new DevExpress.XtraEditors.LabelControl();
-            lblAd = new DevExpress.XtraEditors.LabelControl();
-            txtAd = new DevExpress.XtraEditors.TextEdit();
-            lblSoyad = new DevExpress.XtraEditors.LabelControl();
-            txtSoyad = new DevExpress.XtraEditors.TextEdit();
-            lblTc = new DevExpress.XtraEditors.LabelControl();
-            txtTc = new DevExpress.XtraEditors.TextEdit();
-            lblTelefon = new DevExpress.XtraEditors.LabelControl();
-            txtTelefon = new DevExpress.XtraEditors.TextEdit();
-            lblCinsiyet = new DevExpress.XtraEditors.LabelControl();
-            cmbCinsiyet = new DevExpress.XtraEditors.CheckedComboBoxEdit();
-            lblTur = new DevExpress.XtraEditors.LabelControl();
-            cmbIndirim = new DevExpress.XtraEditors.LookUpEdit();
-            lblUcret = new DevExpress.XtraEditors.LabelControl();
-            btnSat = new DevExpress.XtraEditors.SimpleButton();
-            ((System.ComponentModel.ISupportInitialize)txtAd.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)txtSoyad.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)txtTc.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)txtTelefon.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)cmbCinsiyet.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)cmbIndirim.Properties).BeginInit();
-            SuspendLayout();
-            // 
-            // pnlKoltuklar
-            // 
-            pnlKoltuklar.Location = new Point(0, 0);
-            pnlKoltuklar.Name = "pnlKoltuklar";
-            pnlKoltuklar.Size = new Size(94, 29);
-            pnlKoltuklar.TabIndex = 0;
-            // 
-            // lblBilgi
-            // 
-            lblBilgi.Location = new Point(19, 13);
-            lblBilgi.Name = "lblBilgi";
-            lblBilgi.Size = new Size(75, 16);
-            lblBilgi.TabIndex = 0;
-            lblBilgi.Text = "labelControl1";
-            // 
-            // lblAd
-            // 
-            lblAd.Location = new Point(19, 35);
-            lblAd.Name = "lblAd";
-            lblAd.Size = new Size(15, 16);
-            lblAd.TabIndex = 1;
-            lblAd.Text = "Ad";
-            // 
-            // txtAd
-            // 
-            txtAd.Location = new Point(205, 81);
-            txtAd.Name = "txtAd";
-            txtAd.Size = new Size(156, 22);
-            txtAd.TabIndex = 2;
-            // 
-            // lblSoyad
-            // 
-            lblSoyad.Location = new Point(98, 84);
-            lblSoyad.Name = "lblSoyad";
-            lblSoyad.Size = new Size(35, 16);
-            lblSoyad.TabIndex = 3;
-            lblSoyad.Text = "Soyad";
-            // 
-            // txtSoyad
-            // 
-            txtSoyad.Location = new Point(205, 118);
-            txtSoyad.Name = "txtSoyad";
-            txtSoyad.Size = new Size(156, 22);
-            txtSoyad.TabIndex = 4;
-            // 
-            // lblTc
-            // 
-            lblTc.Location = new Point(73, 210);
-            lblTc.Name = "lblTc";
-            lblTc.Size = new Size(72, 16);
-            lblTc.TabIndex = 5;
-            lblTc.Text = "TC Kimlik No";
-            // 
-            // txtTc
-            // 
-            txtTc.Location = new Point(205, 216);
-            txtTc.Name = "txtTc";
-            txtTc.Properties.MaxLength = 11;
-            txtTc.Size = new Size(156, 22);
-            txtTc.TabIndex = 6;
-            // 
-            // lblTelefon
-            // 
-            lblTelefon.Location = new Point(85, 265);
-            lblTelefon.Name = "lblTelefon";
-            lblTelefon.Size = new Size(43, 16);
-            lblTelefon.TabIndex = 7;
-            lblTelefon.Text = "Telefon";
-            // 
-            // txtTelefon
-            // 
-            txtTelefon.Location = new Point(215, 262);
-            txtTelefon.Name = "txtTelefon";
-            txtTelefon.Size = new Size(156, 22);
-            txtTelefon.TabIndex = 8;
-            // 
-            // lblCinsiyet
-            // 
-            lblCinsiyet.Location = new Point(85, 287);
-            lblCinsiyet.Name = "lblCinsiyet";
-            lblCinsiyet.Size = new Size(44, 16);
-            lblCinsiyet.TabIndex = 9;
-            lblCinsiyet.Text = "Cinsiyet";
-            // 
-            // cmbCinsiyet
-            // 
-            cmbCinsiyet.Location = new Point(205, 290);
-            cmbCinsiyet.Name = "cmbCinsiyet";
-            cmbCinsiyet.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-            cmbCinsiyet.Size = new Size(156, 22);
-            cmbCinsiyet.TabIndex = 10;
-            // 
-            // lblTur
-            // 
-            lblTur.Location = new Point(98, 340);
-            lblTur.Name = "lblTur";
-            lblTur.Size = new Size(51, 16);
-            lblTur.TabIndex = 11;
-            lblTur.Text = "Bilet türü";
-            // 
-            // cmbIndirim
-            // 
-            cmbIndirim.Location = new Point(205, 337);
-            cmbIndirim.Name = "cmbIndirim";
-            cmbIndirim.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-            cmbIndirim.Size = new Size(156, 22);
-            cmbIndirim.TabIndex = 12;
-            // 
-            // lblUcret
-            // 
-            lblUcret.Location = new Point(85, 362);
-            lblUcret.Name = "lblUcret";
-            lblUcret.Size = new Size(75, 16);
-            lblUcret.TabIndex = 13;
-            lblUcret.Text = "labelControl1";
-            // 
-            // btnSat
-            // 
-            btnSat.Location = new Point(215, 383);
-            btnSat.Name = "btnSat";
-            btnSat.Size = new Size(118, 36);
-            btnSat.TabIndex = 14;
-            btnSat.Text = "Satışı Tamamla";
-            btnSat.Click += btnSat_Click;
-            // 
-            // BiletSatisForm
-            // 
-            AutoScaleDimensions = new SizeF(7F, 16F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
-            Controls.Add(btnSat);
-            Controls.Add(lblUcret);
-            Controls.Add(cmbIndirim);
-            Controls.Add(lblTur);
-            Controls.Add(cmbCinsiyet);
-            Controls.Add(lblCinsiyet);
-            Controls.Add(txtTelefon);
-            Controls.Add(lblTelefon);
-            Controls.Add(txtTc);
-            Controls.Add(lblTc);
-            Controls.Add(txtSoyad);
-            Controls.Add(lblSoyad);
-            Controls.Add(txtAd);
-            Controls.Add(lblAd);
-            Controls.Add(lblBilgi);
-            Controls.Add(pnlKoltuklar);
-            FormBorderStyle = FormBorderStyle.FixedDialog;
-            MaximizeBox = false;
-            Name = "BiletSatisForm";
-            StartPosition = FormStartPosition.CenterParent;
-            Text = "Bilet Satışı";
-            ((System.ComponentModel.ISupportInitialize)txtAd.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)txtSoyad.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)txtTc.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)txtTelefon.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)cmbCinsiyet.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)cmbIndirim.Properties).EndInit();
-            ResumeLayout(false);
-            PerformLayout();
-        }
+        lblUcret.Dock = DockStyle.Fill;
+        lblUcret.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+        lblUcret.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
+        formGrid.SetColumnSpan(lblUcret, 2);
+        formGrid.Controls.Add(lblUcret, 0, 6);
 
-        #endregion
+        btnSat.Text = "Satışı Tamamla";
+        btnSat.Height = 38;
+        btnSat.Width = 180;
+        btnSat.Anchor = AnchorStyles.None;
+        btnSat.Click += btnSat_Click;
+        formGrid.SetColumnSpan(btnSat, 2);
+        formGrid.Controls.Add(btnSat, 0, 7);
 
-        private DevExpress.XtraEditors.XtraScrollableControl pnlKoltuklar;
-        private DevExpress.XtraEditors.LabelControl lblBilgi;
-        private DevExpress.XtraEditors.LabelControl lblAd;
-        private DevExpress.XtraEditors.TextEdit txtAd;
-        private DevExpress.XtraEditors.LabelControl lblSoyad;
-        private DevExpress.XtraEditors.TextEdit txtSoyad;
-        private DevExpress.XtraEditors.LabelControl lblTc;
-        private DevExpress.XtraEditors.TextEdit txtTc;
-        private DevExpress.XtraEditors.LabelControl lblTelefon;
-        private DevExpress.XtraEditors.TextEdit txtTelefon;
-        private DevExpress.XtraEditors.LabelControl lblCinsiyet;
-        private DevExpress.XtraEditors.CheckedComboBoxEdit cmbCinsiyet;
-        private DevExpress.XtraEditors.LabelControl lblTur;
-        private DevExpress.XtraEditors.LookUpEdit cmbIndirim;
-        private DevExpress.XtraEditors.LabelControl lblUcret;
-        private DevExpress.XtraEditors.SimpleButton btnSat;
+        root.Controls.Add(formGrid, 1, 1);
+        Controls.Add(root);
+
+        ClientSize = new Size(920, 540);
+        MinimumSize = new Size(760, 460);
+        Text = "Bilet Satışı";
     }
 }
