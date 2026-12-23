@@ -31,8 +31,6 @@
             lblKalkis = new DevExpress.XtraEditors.LabelControl();
             cmbKalkis = new DevExpress.XtraEditors.LookUpEdit();
             lblVaris = new DevExpress.XtraEditors.LabelControl();
-            cmbVaris = new DevExpress.XtraEditors.GridLookUpEdit();
-            gridLookUpEdit1View = new DevExpress.XtraGrid.Views.Grid.GridView();
             lblOtobus = new DevExpress.XtraEditors.LabelControl();
             cmbOtobus = new DevExpress.XtraEditors.LookUpEdit();
             lblTarih = new DevExpress.XtraEditors.LabelControl();
@@ -42,14 +40,14 @@
             lblFiyat = new DevExpress.XtraEditors.LabelControl();
             spnFiyat = new DevExpress.XtraEditors.SpinEdit();
             btnKaydet = new DevExpress.XtraEditors.SimpleButton();
+            cmbVaris = new DevExpress.XtraEditors.LookUpEdit();
             ((System.ComponentModel.ISupportInitialize)cmbKalkis.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)cmbVaris.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)gridLookUpEdit1View).BeginInit();
             ((System.ComponentModel.ISupportInitialize)cmbOtobus.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dtTarih.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dtTarih.Properties.CalendarTimeProperties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)tmSaat.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)spnFiyat.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)cmbVaris.Properties).BeginInit();
             SuspendLayout();
             // 
             // lblKalkis
@@ -75,22 +73,6 @@
             lblVaris.Size = new Size(61, 16);
             lblVaris.TabIndex = 2;
             lblVaris.Text = "Varış şehri";
-            // 
-            // cmbVaris
-            // 
-            cmbVaris.Location = new Point(88, 179);
-            cmbVaris.Name = "cmbVaris";
-            cmbVaris.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-            cmbVaris.Properties.PopupView = gridLookUpEdit1View;
-            cmbVaris.Size = new Size(156, 22);
-            cmbVaris.TabIndex = 3;
-            // 
-            // gridLookUpEdit1View
-            // 
-            gridLookUpEdit1View.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus;
-            gridLookUpEdit1View.Name = "gridLookUpEdit1View";
-            gridLookUpEdit1View.OptionsSelection.EnableAppearanceFocusedCell = false;
-            gridLookUpEdit1View.OptionsView.ShowGroupPanel = false;
             // 
             // lblOtobus
             // 
@@ -169,11 +151,20 @@
             btnKaydet.Text = "Kaydet";
             btnKaydet.Click += btnKaydet_Click;
             // 
+            // cmbVaris
+            // 
+            cmbVaris.Location = new Point(77, 182);
+            cmbVaris.Name = "cmbVaris";
+            cmbVaris.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            cmbVaris.Size = new Size(156, 22);
+            cmbVaris.TabIndex = 14;
+            // 
             // SeferDuzenleForm
             // 
             AutoScaleDimensions = new SizeF(7F, 16F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(cmbVaris);
             Controls.Add(btnKaydet);
             Controls.Add(spnFiyat);
             Controls.Add(lblFiyat);
@@ -183,7 +174,6 @@
             Controls.Add(lblTarih);
             Controls.Add(cmbOtobus);
             Controls.Add(lblOtobus);
-            Controls.Add(cmbVaris);
             Controls.Add(lblVaris);
             Controls.Add(cmbKalkis);
             Controls.Add(lblKalkis);
@@ -191,13 +181,12 @@
             StartPosition = FormStartPosition.CenterParent;
             Text = "SeferDuzenleForm";
             ((System.ComponentModel.ISupportInitialize)cmbKalkis.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)cmbVaris.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)gridLookUpEdit1View).EndInit();
             ((System.ComponentModel.ISupportInitialize)cmbOtobus.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)dtTarih.Properties.CalendarTimeProperties).EndInit();
             ((System.ComponentModel.ISupportInitialize)dtTarih.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)tmSaat.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)spnFiyat.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)cmbVaris.Properties).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -207,8 +196,6 @@
         private DevExpress.XtraEditors.LabelControl lblKalkis;
         private DevExpress.XtraEditors.LookUpEdit cmbKalkis;
         private DevExpress.XtraEditors.LabelControl lblVaris;
-        private DevExpress.XtraEditors.GridLookUpEdit cmbVaris;
-        private DevExpress.XtraGrid.Views.Grid.GridView gridLookUpEdit1View;
         private DevExpress.XtraEditors.LabelControl lblOtobus;
         private DevExpress.XtraEditors.LookUpEdit cmbOtobus;
         private DevExpress.XtraEditors.LabelControl lblTarih;
@@ -218,5 +205,6 @@
         private DevExpress.XtraEditors.LabelControl lblFiyat;
         private DevExpress.XtraEditors.SpinEdit spnFiyat;
         private DevExpress.XtraEditors.SimpleButton btnKaydet;
+        private DevExpress.XtraEditors.LookUpEdit cmbVaris;
     }
 }
