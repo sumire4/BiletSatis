@@ -22,6 +22,11 @@ public partial class AnaForm : XtraForm
         InitializeComponent();
         _personel = personel;
         Text = $"Otobüs Bilet Satış - {personel.AdSoyad} ({personel.Rol})";
+        Tema.FormuHazirla(this);
+        baslik.Baslik = $"Hoş geldiniz, {personel.Ad}";
+        baslik.Aciklama = "Kalkış, varış ve tarihi seçip sefer arayın";
+        lblPersonel.Text = personel.AdSoyad;
+        lblRol.Text = personel.Rol == "Yonetici" ? "Yönetici" : "Gişe personeli";
         btnYonetim.Visible = personel.Rol == "Yonetici"; // sadece yönetici görür
 
         GridKur();
@@ -38,8 +43,7 @@ public partial class AnaForm : XtraForm
 
     private void GridKur()
     {
-        gridView1.OptionsBehavior.Editable = false;
-        gridView1.OptionsView.ShowGroupPanel = false;
+        Tema.TabloyuHazirla(gridView1, "Sefer listesi boş. Yukarıdan arama yapın.");
 
         gridView1.Columns.AddVisible(nameof(SeferOzet.Guzergah), "Güzergah");
 
@@ -54,6 +58,7 @@ public partial class AnaForm : XtraForm
         fiyat.DisplayFormat.FormatString = "n2";
 
         gridView1.Columns.AddVisible(nameof(SeferOzet.BosKoltuk), "Boş koltuk");
+        Tema.BasligiSagaYasla(gridView1, nameof(SeferOzet.Fiyat), nameof(SeferOzet.BosKoltuk));
     }
 
     private void SehirKutusuKur(LookUpEdit kutu)
@@ -87,6 +92,8 @@ public partial class AnaForm : XtraForm
                 s.Otobus?.Tip ?? "-",
                 tamFiyat.Hesapla(s),
                 (s.Otobus?.KoltukSayisi ?? 0) - _seferServisi.DoluKoltuklar(s.Id).Count)).ToList();
+
+            lblListe.Text = $"Seferler ({_seferler.Count})";
 
             if (_seferler.Count == 0)
                 XtraMessageBox.Show("Bu kriterlere uygun sefer bulunamadı.", "Sonuç yok",

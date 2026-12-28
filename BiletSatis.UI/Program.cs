@@ -8,6 +8,7 @@ internal static class Program
     static void Main()
     {
         ApplicationConfiguration.Initialize();
+        Tema.Uygula();
         BaslangicVerisi.Yukle();
 
         while (true)

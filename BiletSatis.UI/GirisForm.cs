@@ -13,14 +13,7 @@ public partial class GirisForm : XtraForm
     public GirisForm()
     {
         InitializeComponent();
-
-        // Giriş düğmesini kırmızı yap
-        btnGiris.LookAndFeel.UseDefaultLookAndFeel = false;
-        btnGiris.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Flat;
-        btnGiris.Appearance.BackColor = Color.Firebrick;
-        btnGiris.Appearance.ForeColor = Color.White;
-        btnGiris.Appearance.Options.UseBackColor = true;
-        btnGiris.Appearance.Options.UseForeColor = true;
+        Tema.FormuHazirla(this);
     }
 
     private void btnGiris_Click(object? sender, EventArgs e)
