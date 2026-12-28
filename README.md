@@ -11,6 +11,7 @@ Otobüs seferlerinin, otobüslerin ve bilet satışlarının yönetildiği, veri
 - Kalkış, varış ve tarihe göre sefer arama; **yapay zeka ile doğal dilde arama**
 - Otobüs krokisinde koltuk seçimi, tam / öğrenci / 65 yaş üstü ücret hesaplama
 - Bilet satışı, listeleme ve iptal (kalkışı geçmiş seferin bileti iptal edilemez)
+- Satılan biletleri Excel'e (`.xlsx`) aktarma
 - Sefer yönetimi (ekle, güncelle, sil): yalnızca Yönetici rolü
 - Girdi doğrulama ve anlamlı hata mesajları
 
@@ -26,7 +27,7 @@ C# / .NET 8 / Windows Forms, Visual Studio 2026, **DevExpress WinForms**, **SQLi
 
 ## Veritabanı
 
-Tablolar: `Firmalar`, `Sehirler`, `Otobusler`, `Seferler`, `Kisiler` (Yolcu ve Personel), `Biletler`.
+Tablolar: `Firmalar`, `Sehirler`, `Otobusler`, `Seferler`, `Yolcular`, `Personeller`, `Biletler`.
 
 ```mermaid
 erDiagram
