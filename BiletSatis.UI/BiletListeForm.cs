@@ -15,14 +15,14 @@ public partial class BiletListeForm : XtraForm
     public BiletListeForm()
     {
         InitializeComponent();
+        Tema.FormuHazirla(this);
         GridKur();
         Listele();
     }
 
     private void GridKur()
     {
-        gridView1.OptionsBehavior.Editable = false;
-        gridView1.OptionsView.ShowGroupPanel = false;
+        Tema.TabloyuHazirla(gridView1, "Henüz satılmış bilet yok.");
 
         gridView1.Columns.AddVisible(nameof(BiletOzet.Yolcu), "Yolcu");
         gridView1.Columns.AddVisible(nameof(BiletOzet.Guzergah), "Güzergah");
@@ -39,6 +39,21 @@ public partial class BiletListeForm : XtraForm
 
         gridView1.Columns.AddVisible(nameof(BiletOzet.Durum), "Durum");
         gridView1.Columns.AddVisible(nameof(BiletOzet.Personel), "Satan personel");
+        Tema.BasligiSagaYasla(gridView1, nameof(BiletOzet.Koltuk), nameof(BiletOzet.Ucret));
+
+        // İçeriği kısa sütunlar daha dar olsun (oransal genişlik)
+        gridView1.Columns[nameof(BiletOzet.Kalkis)].Width = 95;
+        gridView1.Columns[nameof(BiletOzet.Guzergah)].Width = 95;
+        gridView1.Columns[nameof(BiletOzet.Koltuk)].Width = 45;
+        gridView1.Columns[nameof(BiletOzet.Ucret)].Width = 60;
+        gridView1.Columns[nameof(BiletOzet.Durum)].Width = 50;
+
+        // Satılan yeşil, iptal edilen kırmızı yazılsın
+        gridView1.RowCellStyle += (s, e) =>
+        {
+            if (e.Column.FieldName == nameof(BiletOzet.Durum))
+                e.Appearance.ForeColor = Equals(e.CellValue, "İptal") ? Tema.Birincil : Tema.Basari;
+        };
     }
 
     private void Listele()
@@ -64,6 +79,47 @@ public partial class BiletListeForm : XtraForm
     }
 
     private void btnYenile_Click(object? sender, EventArgs e) => Listele();
+
+    private void btnExcel_Click(object? sender, EventArgs e)
+    {
+        if (gridView1.RowCount == 0)
+        {
+            XtraMessageBox.Show("Aktarılacak bilet yok.", "Liste boş",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return;
+        }
+
+        using var pencere = new SaveFileDialog
+        {
+            Title = "Excel'e aktar",
+            Filter = "Excel dosyası (*.xlsx)|*.xlsx",
+            DefaultExt = "xlsx",
+            FileName = $"Biletler_{DateTime.Now:yyyy-MM-dd}.xlsx"
+        };
+        if (pencere.ShowDialog(this) == DialogResult.OK)
+            ExceleAktar(pencere.FileName);
+    }
+
+    /// <summary>Listeyi ekrandaki sıralama ve filtreyle Excel dosyasına yazar.</summary>
+    private void ExceleAktar(string dosyaYolu)
+    {
+        try
+        {
+            gridView1.ExportToXlsx(dosyaYolu);
+            XtraMessageBox.Show("Biletler aktarıldı:\n" + dosyaYolu, "Aktarma tamamlandı",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            XtraMessageBox.Show("Dosya yazılamadı. Dosya Excel'de açıksa kapatıp tekrar deneyin.", "Aktarılamadı",
+                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+        catch (Exception ex)
+        {
+            XtraMessageBox.Show("Aktarma sırasında bir hata oluştu: " + ex.Message, "Hata",
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
 
     private void btnIptal_Click(object? sender, EventArgs e)
     {
