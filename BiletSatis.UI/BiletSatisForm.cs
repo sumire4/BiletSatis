@@ -11,8 +11,6 @@ public partial class BiletSatisForm : XtraForm
     private readonly Personel _personel;
     private readonly BiletServisi _biletServisi = new();
     private readonly SeferServisi _seferServisi = new();
-    private readonly Dictionary<int, SimpleButton> _koltuklar = new();
-    private int _secilenKoltuk;
 
     public BiletSatisForm(Sefer sefer, Personel personel)
     {
@@ -20,17 +18,15 @@ public partial class BiletSatisForm : XtraForm
         _sefer = sefer;
         _personel = personel;
 
-        lblBilgi.Text = $"{_sefer.KalkisSehir?.Ad} → {_sefer.VarisSehir?.Ad}   |   " +
-                        $"{_sefer.KalkisZamani:dd.MM.yyyy HH:mm}   |   {_sefer.Otobus?.Tip}";
-
-        lblUcret.Appearance.Font = new Font("Segoe UI", 12, FontStyle.Bold);
-        lblUcret.Appearance.Options.UseFont = true;
+        Tema.FormuHazirla(this);
+        baslik.Baslik = $"{_sefer.KalkisSehir?.Ad} → {_sefer.VarisSehir?.Ad}";
+        baslik.Aciklama = $"{_sefer.KalkisZamani:dd.MM.yyyy HH:mm}   •   {_sefer.Otobus?.Tip}   •   {_sefer.Otobus?.Plaka}";
 
         cmbCinsiyet.Properties.Items.AddRange(new[] { "Kadın", "Erkek" });
         cmbCinsiyet.Properties.TextEditStyle = TextEditStyles.DisableTextEditor;
 
         BiletTuruKutusuKur();
-        KoltukKrokisiKur();
+        koltukPlani.Kur(_sefer.Otobus!, _seferServisi.DoluKoltuklar(_sefer.Id));
         UcretiGuncelle();
     }
 
@@ -39,75 +35,31 @@ public partial class BiletSatisForm : XtraForm
         var turler = new List<IFiyatHesaplayici> { new TamFiyat(), new OgrenciFiyat(), new YasliFiyat() };
         cmbIndirim.Properties.DataSource = turler;
         cmbIndirim.Properties.DisplayMember = "Ad";
+        cmbIndirim.Properties.ValueMember = "Ad"; // olmazsa seçilen tür kutuda görünmez
         cmbIndirim.Properties.Columns.Clear();
         cmbIndirim.Properties.Columns.Add(new LookUpColumnInfo("Ad", "Tür"));
         cmbIndirim.Properties.ShowHeader = false;
         cmbIndirim.Properties.NullText = "";
-        cmbIndirim.ItemIndex = 0;
+        cmbIndirim.EditValue = turler[0].Ad;
         cmbIndirim.EditValueChanged += (s, e) => UcretiGuncelle();
     }
 
-    private void KoltukKrokisiKur()
-    {
-        var otobus = _sefer.Otobus!;
-        var dolu = _seferServisi.DoluKoltuklar(_sefer.Id);
-
-        for (int no = 1; no <= otobus.KoltukSayisi; no++)
-        {
-            int sira = (no - 1) / otobus.SiraKoltuk;
-            int kolon = (no - 1) % otobus.SiraKoltuk;
-            int x = 10 + kolon * 44 + (kolon >= otobus.KoridorSonrasi ? 30 : 0);
-            int y = 10 + sira * 40;
-
-            var btn = new SimpleButton { Text = no.ToString(), Location = new Point(x, y), Size = new Size(40, 34) };
-            btn.LookAndFeel.UseDefaultLookAndFeel = false;
-            btn.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Flat;
-
-            if (dolu.Contains(no))
-            {
-                Boya(btn, Color.IndianRed);
-                btn.Enabled = false;
-            }
-            else
-            {
-                Boya(btn, Color.WhiteSmoke);
-                int koltukNo = no;
-                btn.Click += (s, e) => KoltukSec(koltukNo);
-            }
-
-            _koltuklar[no] = btn;
-            pnlKoltuklar.Controls.Add(btn);
-        }
-    }
-
-    private static void Boya(SimpleButton btn, Color renk)
-    {
-        btn.Appearance.BackColor = renk;
-        btn.Appearance.Options.UseBackColor = true;
-    }
-
-    private void KoltukSec(int no)
-    {
-        if (_secilenKoltuk != 0)
-            Boya(_koltuklar[_secilenKoltuk], Color.WhiteSmoke);
-
-        _secilenKoltuk = no;
-        Boya(_koltuklar[no], Color.MediumSeaGreen);
-        UcretiGuncelle();
-    }
+    private void koltukPlani_KoltukSecildi(object? sender, EventArgs e) => UcretiGuncelle();
 
     private IFiyatHesaplayici SeciliFiyat()
         => cmbIndirim.GetSelectedDataRow() as IFiyatHesaplayici ?? new TamFiyat();
 
     private void UcretiGuncelle()
     {
-        string koltuk = _secilenKoltuk == 0 ? "seçilmedi" : _secilenKoltuk.ToString();
-        lblUcret.Text = $"Koltuk: {koltuk}   |   Ücret: {SeciliFiyat().Hesapla(_sefer):n2} ₺";
+        lblKoltuk.Text = koltukPlani.SecilenKoltuk == 0
+            ? "Koltuk seçilmedi"
+            : $"{koltukPlani.SecilenKoltuk} numaralı koltuk";
+        lblUcret.Text = $"{SeciliFiyat().Hesapla(_sefer):n2} ₺";
     }
 
     private void btnSat_Click(object? sender, EventArgs e)
     {
-        if (_secilenKoltuk == 0)
+        if (koltukPlani.SecilenKoltuk == 0)
         {
             XtraMessageBox.Show("Lütfen koltuk krokisinden bir koltuk seçin.", "Koltuk seçilmedi",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -131,7 +83,7 @@ public partial class BiletSatisForm : XtraForm
                 Cinsiyet = cmbCinsiyet.Text
             };
 
-            var bilet = _biletServisi.Sat(_sefer, yolcu, _secilenKoltuk, _personel.Id, SeciliFiyat());
+            var bilet = _biletServisi.Sat(_sefer, yolcu, koltukPlani.SecilenKoltuk, _personel.Id, SeciliFiyat());
 
             XtraMessageBox.Show(
                 $"Bilet satıldı.\n\nYolcu: {yolcu.AdSoyad}\nKoltuk: {bilet.KoltukNo}\nÜcret: {bilet.Ucret:n2} ₺",
