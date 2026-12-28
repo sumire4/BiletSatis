@@ -17,6 +17,9 @@ public partial class SeferDuzenleForm : XtraForm
         InitializeComponent();
         _mevcut = mevcut;
         Text = mevcut == null ? "Yeni Sefer" : "Sefer Düzenle";
+        Tema.FormuHazirla(this);
+        baslik.Baslik = Text;
+        baslik.Aciklama = "Güzergah, zaman ve fiyat bilgileri";
 
         var sehirler = _servis.Sehirler().Select(s => new SecenekOgesi(s.Id, s.Ad)).ToList();
         var otobusler = _servis.Otobusler()

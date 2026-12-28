@@ -14,14 +14,14 @@ public partial class SeferYonetimForm : XtraForm
     public SeferYonetimForm()
     {
         InitializeComponent();
+        Tema.FormuHazirla(this);
         GridKur();
         Listele();
     }
 
     private void GridKur()
     {
-        gridView1.OptionsBehavior.Editable = false;
-        gridView1.OptionsView.ShowGroupPanel = false;
+        Tema.TabloyuHazirla(gridView1, "Kayıtlı sefer yok. Yeni Sefer ile ekleyin.");
 
         gridView1.Columns.AddVisible(nameof(SeferKaydi.Guzergah), "Güzergah");
 
@@ -34,6 +34,7 @@ public partial class SeferYonetimForm : XtraForm
         var fiyat = gridView1.Columns.AddVisible(nameof(SeferKaydi.Fiyat), "Taban fiyat (₺)");
         fiyat.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
         fiyat.DisplayFormat.FormatString = "n2";
+        Tema.BasligiSagaYasla(gridView1, nameof(SeferKaydi.Fiyat));
     }
 
     private void Listele()
