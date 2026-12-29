@@ -15,6 +15,22 @@ Otobüs seferlerinin, otobüslerin ve bilet satışlarının yönetildiği, veri
 - Sefer yönetimi (ekle, güncelle, sil): yalnızca Yönetici rolü
 - Girdi doğrulama ve anlamlı hata mesajları
 
+## Ekran Görüntüleri
+
+Görüntülerdeki yolcu adları örnek veridir.
+
+| Personel girişi | Ana ekran ve sefer arama |
+|---|---|
+| ![Personel giriş ekranı](docs/ekran/giris.png) | ![Ana ekran ve arama sonuçları](docs/ekran/ana-ekran.png) |
+
+| Bilet satışı (2+2) | VIP otobüs (1+2) |
+|---|---|
+| ![Koltuk seçimi ve bilet satışı](docs/ekran/bilet-satis.png) | ![VIP otobüsün koltuk düzeni](docs/ekran/vip-koltuk.png) |
+
+| Satılan biletler | Sefer yönetimi |
+|---|---|
+| ![Satılan biletler listesi](docs/ekran/satilan-biletler.png) | ![Sefer yönetimi ekranı](docs/ekran/sefer-yonetimi.png) |
+
 ## Teknolojiler
 
 C# / .NET 8 / Windows Forms, Visual Studio 2026, **DevExpress WinForms**, **SQLite (Entity Framework Core 8)**, Google Gemini API (`HttpClient` ile), Git / GitHub.
